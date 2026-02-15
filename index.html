@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bestie 🎂</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+    opacity:0;
+    transition:opacity 1.5s ease-in-out;
+}
+
+.active{ opacity:1; }
+
+h1{ font-size:42px; margin-bottom:15px; animation:fadeUp 2s ease; }
+p{ font-size:20px; max-width:700px; }
+
+img{
+    width:260px;
+    max-width:80%;
+    border-radius:25px;
+    margin:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+    animation:zoom 6s infinite alternate ease-in-out;
+}
+
+#slide1{ background:linear-gradient(to right,#ff758c,#ff7eb3); }
+#slide2{ background:linear-gradient(to right,#43cea2,#185a9d); }
+#slide3{ background:linear-gradient(to right,#f7971e,#ffd200); }
+#slide4{ background:linear-gradient(to right,#7f00ff,#e100ff); }
+
+.footer{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+@keyframes zoom{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.08); }
+}
+
+@keyframes fadeUp{
+    from{ transform:translateY(40px); opacity:0; }
+    to{ transform:translateY(0); opacity:1; }
+}
+
+/* Mobile */
+@media(max-width:600px){
+    h1{ font-size:28px; }
+    p{ font-size:16px; }
+    img{ width:200px; }
+}
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+</audio>
+
+<div id="slide1" class="slide active">
+    <h1>Happy Birthday My Best Friend 🎂</h1>
+    <img src="IMG_20260129_224811.jpg">
+    <p>Lasya 💛 Nuvvu naa life lo ochina bestie. Nee smile naa happiness 😊</p>
+</div>
+
+<div id="slide2" class="slide">
+    <h1>My Constant Support 🌟</h1>
+    <img src="IMG_20240718_195803.jpg">
+    <p>Naa ups & downs anni lo natho unnav. Thank you for everything 💕</p>
+</div>
+
+<div id="slide3" class="slide">
+    <h1>Memories Forever 📸</h1>
+    <img src="IMG_20240718_195751.jpg">
+    <p>Mana memories priceless. Inka chala memories create cheddam 🎉</p>
+</div>
+
+<div id="slide4" class="slide">
+    <h1>Forever Besties 💛</h1>
+    <img src="IMG_20251003_000050.jpg">
+    <p>Life lo ekkadiki vellina mana friendship strong 💫</p>
+    <h2>🎉 Happy Birthday Once Again 🎉</h2>
+    <div class="footer">From ❤️ (siddarth)</div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+let current=1;
+setInterval(()=>{
+    document.getElementById("slide"+current).classList.remove("active");
+    current++;
+    if(current>4){ current=1; }
+    document.getElementById("slide"+current).classList.add("active");
+},5000);
+
+/* 🎆 Confetti Effect */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+for(let i=0;i<150;i++){
+    pieces.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*6+2,
+        speed:Math.random()*3+2
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    pieces.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+        p.y+=p.speed;
+        if(p.y>canvas.height) p.y=0;
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
